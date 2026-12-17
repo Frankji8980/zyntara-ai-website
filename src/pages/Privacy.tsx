@@ -16,19 +16,27 @@ export function Privacy() {
             <h2 className="mb-3 text-[22px] text-black">Information you provide</h2>
             <p>
               We may receive information you choose to send by email, through
-              an enquiry form, or through the Workflow Assistant. Please do not
+              an enquiry form, or through the Chinese-language support assistant
+              (中文客服). Please do not
               submit passwords, API keys, customer records, financial account
               information or other confidential material through the website.
             </p>
           </section>
           <section>
-            <h2 className="mb-3 text-[22px] text-black">AI assistant</h2>
+            <h2 className="mb-3 text-[22px] text-black">Chinese-language support assistant</h2>
             <p>
-              Messages sent to the Workflow Assistant are processed by our
-              hosting infrastructure and an AI service provider to generate a
-              response. The current website implementation does not intentionally
-              retain conversation content in a Zyntara database. Infrastructure
-              providers may process technical logs under their own terms.
+              The 中文客服 button opens a demonstration of a Chinese-language
+              customer support assistant. It runs with a separate hosting
+              provider and is served through this website. Messages you type
+              are sent to an AI service provider (currently Anthropic) to
+              generate a response. The demonstration uses simulated trading
+              accounts only: you sign in with a trial profile, and no real
+              account details are requested. Conversations are held in the
+              service&apos;s memory while a session is active and are not
+              written to a Zyntara database. A session cookie keeps the trial
+              sign-in, and your IP address is used only to apply usage limits.
+              Infrastructure providers may process technical logs under their
+              own terms.
             </p>
           </section>
           <section>
@@ -49,7 +57,7 @@ export function Privacy() {
               .
             </p>
           </section>
-          <p className="text-[13px] text-black/45">Last updated: 21 September 2026</p>
+          <p className="text-[13px] text-black/45">Last updated: 17 December 2026</p>
         </div>
       </PageShell>
       <Footer />

@@ -32,9 +32,11 @@ export function Terms() {
           <section>
             <h2 className="mb-3 text-[22px] text-black">AI responses</h2>
             <p>
-              The Workflow Assistant can make mistakes. Verify important
-              information and contact Zyntara AI before relying on a response
-              for a business decision.
+              The Chinese-language support assistant (中文客服) is a
+              demonstration. It uses simulated account data, can make mistakes,
+              does not give investment advice and cannot carry out any account
+              action. Verify important information and contact Zyntara AI before
+              relying on a response for a business decision.
             </p>
           </section>
           <section>
@@ -56,7 +58,7 @@ export function Terms() {
               .
             </p>
           </section>
-          <p className="text-[13px] text-black/45">Last updated: 21 September 2026</p>
+          <p className="text-[13px] text-black/45">Last updated: 17 December 2026</p>
         </div>
       </PageShell>
       <Footer />
