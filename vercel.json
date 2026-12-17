@@ -1,6 +1,39 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "buildCommand": "node --test tests/assistant.test.mjs && npm run build",
-  "functions": { "api/chat.ts": { "maxDuration": 30 } },
-  "rewrites": [{ "source": "/((?!api(?:/|$)).*)", "destination": "/index.html" }]
+  "functions": {
+    "api/chat.ts": {
+      "maxDuration": 30
+    }
+  },
+  "rewrites": [
+    {
+      "source": "/cs",
+      "destination": "https://blueberry-agent-demo.onrender.com/"
+    },
+    {
+      "source": "/cs/:path*",
+      "destination": "https://blueberry-agent-demo.onrender.com/:path*"
+    },
+    {
+      "source": "/promos/:path*",
+      "destination": "https://blueberry-agent-demo.onrender.com/promos/:path*"
+    },
+    {
+      "source": "/posters/:path*",
+      "destination": "https://blueberry-agent-demo.onrender.com/posters/:path*"
+    },
+    {
+      "source": "/report",
+      "destination": "https://blueberry-agent-demo.onrender.com/report"
+    },
+    {
+      "source": "/ib-report",
+      "destination": "https://blueberry-agent-demo.onrender.com/ib-report"
+    },
+    {
+      "source": "/((?!api(?:/|$)).*)",
+      "destination": "/index.html"
+    }
+  ]
 }

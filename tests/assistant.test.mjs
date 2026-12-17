@@ -76,7 +76,10 @@ test('emitted ESM loads; original extensionless import reproduces startup failur
 })
 
 test('SPA fallback excludes the API namespace but covers nested client routes', () => {
-  const fallback = new RegExp(`^${vercel.rewrites[0].source}$`)
+  // The Chinese support forwarding rules sit before the SPA fallback, which must stay last
+  const spa = vercel.rewrites.at(-1)
+  assert.equal(spa.destination, '/index.html')
+  const fallback = new RegExp(`^${spa.source}$`)
   for (const path of ['/api', '/api/chat', '/api/missing', '/api/chat/']) assert.equal(fallback.test(path), false)
   for (const path of ['/', '/about', '/solutions/workflow-automation', '/work/example', '/apiary']) assert.equal(fallback.test(path), true)
   assert.equal(vercel.functions['api/chat.ts'].maxDuration, 30)

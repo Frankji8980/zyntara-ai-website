@@ -1,7 +1,7 @@
 import { useLayoutEffect } from 'react'
 import { Navigate, Route, Routes, useLocation } from 'react-router-dom'
 import { Navbar } from './components/Navbar'
-import { WorkflowAssistant } from './components/WorkflowAssistant'
+import { ChineseSupport } from './components/ChineseSupport'
 import { Home } from './pages/Home'
 import { Solutions } from './pages/Solutions'
 import { Industries } from './pages/Industries'
@@ -47,7 +47,7 @@ export default function App() {
         <Route path="/terms" element={<Terms />} />
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
-      <WorkflowAssistant />
+      <ChineseSupport />
     </>
   )
 }
