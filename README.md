@@ -23,13 +23,10 @@ npm run build
 npm run preview
 ```
 
-## Deployment and assistant
+## Deployment and Chinese support
 
-Production runs on Vercel with the Vite preset, `npm run build`, and output directory `dist`.
-The assistant runs in the Node server function at `api/chat.ts`. Client routes need the SPA fallback; API routes must reach the function.
+Production runs on Vercel with the Vite preset, `npm run build`, and output directory `dist`. A push to `main` deploys production.
 
-Configure `OPENAI_API_KEY` and `OPENAI_MODEL` as server environment variables in the hosting project. Copy `.env.example` to `.env.local` for local development. Never use a `VITE_` prefix for secrets or commit `.env.local`.
+The bottom-right "中文客服" launcher (`src/components/ChineseSupport.tsx`) opens the Chinese-language support agent, which is hosted separately on Render (`blueberry-agent-demo`). `vercel.json` forwards `/cs`, `/promos/`, `/posters/`, `/report` and `/ib-report` to it, so it runs on this site's own address and its sign-in cookie works. The SPA fallback must stay the last rewrite.
 
-`npm run dev` includes the local assistant middleware. `npm run preview` previews the static frontend only, without the assistant endpoint. The Netlify and Cloudflare redirect files support frontend routing only; the assistant requires a compatible server deployment there.
-
-After deployment, verify both a direct page URL such as `/industries` and `/api/chat`. A GET to the assistant should return a JSON 405, and a valid POST should return a JSON reply. A platform `FUNCTION_INVOCATION_FAILED` response requires checking function logs; frontend error handling alone does not fix it.
+`npm run dev` and `npm run preview` serve the site only. To try the launcher locally, run the support service and set `VITE_CS_URL` to its address (for example `http://localhost:8766/?embed=1`).

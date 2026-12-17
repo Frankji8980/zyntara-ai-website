@@ -1,11 +1,6 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
-  "buildCommand": "node --test tests/assistant.test.mjs && npm run build",
-  "functions": {
-    "api/chat.ts": {
-      "maxDuration": 30
-    }
-  },
+  "buildCommand": "npm run build",
   "rewrites": [
     {
       "source": "/cs",
